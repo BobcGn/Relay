@@ -1,11 +1,61 @@
+# ---- Kotlin Toolchain / Amper ----
+/build/
+/.kotlin/
+/.amper/
+/out/
+
+# ---- Gradle (in case the toolchain is swapped later) ----
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# ---- IDE ----
 *.iml
-.kotlin
-build/
+.idea/workspace.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/markdown.xml
+.idea/queries/
+
+# ---- macOS ----
 .DS_Store
-captures
+.AppleDouble
+.LSOverride
+
+# ---- Xcode / Kotlin-Native ----
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
 **/module.xcodeproj/*
 !**/module.xcodeproj/project.pbxproj
-!**/module.xcodeproj/xcshareddata/
 !**/module.xcodeproj/project.xcworkspace/
-**/xcshareddata/WorkspaceSettings.xcsettings
+!**/module.xcodeproj/xcshareddata/
 xcuserdata
+**/xcshareddata/WorkspaceSettings.xcsettings
+/.konan/
+
+# ---- Android ----
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# ---- JVM ----
+*.class
+*.hprof
+hs_err_pid*.log
+replay_pid*.log
+
+# ---- Secrets: never commit keys ----
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+secrets.properties
