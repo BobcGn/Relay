@@ -59,3 +59,6 @@ replay_pid*.log
 *.jks
 *.keystore
 secrets.properties
+
+# ---- IDE: user-local device list ----
+.idea/deviceManager.xml
