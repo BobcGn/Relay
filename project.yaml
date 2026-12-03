@@ -1,5 +1,6 @@
 modules:
   - app/androidApp
+  - app/desktopApp
   - app/iosApp
   - app/shared
   - core
