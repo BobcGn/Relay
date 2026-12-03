@@ -28,11 +28,15 @@
 
 ## Phase 1 · Kotlin 语言底座：领域模型
 - 笔记：`notes/phase-1-kotlin-basics.md`
-- [ ] `AgentEvent` sealed 层级（Token/ToolCall/ToolResult/Done/Error）在 commonMain
-- [ ] `ChatRequest` / `Response` DTO
-- [ ] `ToolCall` value class、通用 Result 封装
-- [ ] 序列化 roundtrip 测试绿
-- [ ] 穷尽 `when` 演示（新增分支不处理即编译失败）
+- [x] `AgentEvent` sealed 层级（Token/ToolCall/ToolResult/Done/Error）在 commonMain
+- [x] `ToolCallId` value class（`@JvmInline`，commonMain 需显式 `import kotlin.jvm.JvmInline`）
+- [x] `ChatMessage` / `ChatRequest` DTO（`Role` 用 `@SerialName` 映射 wire 名）
+  - 注：不做单体 `ChatResponse` —— 服务端是 SSE 事件流，响应形状就是 `AgentEvent` 序列
+  - 注：通用 `Result` 封装暂缓，工具失败先用 `ToolResult.isError` 表达，Phase 4 再定
+- [x] 序列化 roundtrip 测试绿（jvm / android / ios 三端均跑通）
+- [ ] **练习 1**：`AgentEvent.displayLabel()` 穷尽 `when`（`app/shared/src/agent/AgentEventView.kt`）
+  - 测试 `display label covers all five events` 目前红，实现后转绿
+  - 顺带验证：删掉 `else` 看编译器报 "must be exhaustive"
 - 观测：断点在 `when` 分支与 `data class copy`
 
 ## Phase 2 · Ktor Server + SSE 通道（假事件）

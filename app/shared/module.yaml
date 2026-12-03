@@ -24,3 +24,8 @@ settings:
       packageName: org.example.relay.resources
       # Generate public accessors so other modules (and previews) can use Res.*
       exposedAccessors: true
+  kotlin:
+    serialization:
+      # Enables the kotlinx.serialization compiler plugin and adds the runtime
+      # artifact, so @Serializable works in commonMain on every target.
+      format: json
