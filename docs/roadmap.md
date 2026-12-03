@@ -15,13 +15,14 @@
 
 ## Phase 0 · 工具链体检 + 三端点亮
 - 笔记：`notes/phase-0-toolchain.md`
-- [ ] `./kotlin build` 全绿
-- [ ] `./kotlin test` 全绿
-- [ ] server 起 8080，`curl` 通
-- [ ] 新增 `app/desktopApp`（jvm/app + compose），弹窗成功
-- [ ] `shared` 加 `jvm` target 后 build 仍绿
-- [ ] Android 装上 Pixel_9_Pro AVD，模板页跑通
-- [ ] iOS 装上模拟器，模板页跑通
+- [x] `./kotlin build` 全绿
+- [x] `./kotlin test` 全绿（jvm / android / ios 三端共 9 个用例）
+- [x] server 起 8080，`curl` 通 → `Hello, Ktor!`
+- [x] 新增 `app/desktopApp`（jvm/app + compose），弹窗成功
+- [x] `shared` 加 `jvm` target 后 build 仍绿
+- [x] Android 装上 Pixel_9_Pro AVD，模板页跑通
+- [ ] iOS 装上模拟器，模板页跑通（CLI 已验：`org.example.relay.Relay: 10240` 正常渲染；待 IDE 内手动验证）
+- 环境备忘：iOS 的 Xcode scheme 统一叫 `app`（工具链按 target 名派生，会清理其它 scheme）；IntelliJ 侧重启后设备下拉才刷新
 - 观测：断点在 `Application.module` 与 `testApplication`；`-Dkotlinx.coroutines.debug=on` 后线程名带协程名
 - **门禁：三端未全部点亮，不进入 Phase 1**
 
