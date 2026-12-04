@@ -5,6 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
 class AgentDomainTest {
 
@@ -59,5 +60,30 @@ class AgentDomainTest {
             listOf("token", "tool_call", "tool_result", "done", "error"),
             sample.map { it.displayLabel() },
         )
+    }
+
+    /**
+     * classDiscriminator 只是"那个键的名字"，默认值本来就是 "type"。
+     * 所以删掉显式那行不会坏；把它改成别的名字才会坏。
+     */
+    @Test
+    fun `discriminator key name defaults to type and is configurable`() {
+        val defaultJson = Json { ignoreUnknownKeys = true }
+        assertTrue(
+            """"type":"token"""" in defaultJson.encodeToString(AgentEvent.serializer(), AgentEvent.Token("hi")),
+            "default discriminator should already be `type`",
+        )
+
+        val renamedJson = Json {
+            classDiscriminator = "kind"
+            ignoreUnknownKeys = true
+        }
+        val renamed = renamedJson.encodeToString(AgentEvent.serializer(), AgentEvent.Token("hi"))
+        assertTrue(""""kind":"token"""" in renamed, "renamed discriminator missing in $renamed")
+
+        // 换名字之后，读到老格式（用 type 标记）就找不到子类型了
+        assertFailsWith<SerializationException> {
+            renamedJson.decodeFromString(AgentEvent.serializer(), """{"type":"token","text":"hi"}""")
+        }
     }
 }
