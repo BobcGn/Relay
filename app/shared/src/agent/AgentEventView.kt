@@ -13,5 +13,9 @@ package org.example.relay.agent
  *  3. 之后任何时候给 AgentEvent 加第 6 个子类型，这个函数都会立刻编译失败。
  */
 fun AgentEvent.displayLabel(): String = when (this) {
-    else -> TODO("练习 1：用 when 穷尽 AgentEvent 的 5 个分支")
+    is AgentEvent.Done -> "done"
+    is AgentEvent.Error -> "error"
+    is AgentEvent.Token -> "token"
+    is AgentEvent.ToolCall -> "tool_call"
+    is AgentEvent.ToolResult -> "tool_result"
 }
