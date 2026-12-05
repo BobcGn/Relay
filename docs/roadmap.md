@@ -48,12 +48,18 @@
 
 ## Phase 2 · Ktor Server + SSE 通道（假事件）
 - 笔记：`notes/phase-2-ktor-sse.md`
-- [ ] `POST /chat` 以 SSE 返回事件流
-- [ ] ContentNegotiation、CallLogging、心跳
-- [ ] FakeLlm 每 100ms 发一个 Token
-- [ ] `curl -N` 逐条看到 `data:`
+- [x] `POST /chat` 以 SSE 返回事件流
+- [x] ContentNegotiation、CallLogging、心跳
+- [x] FakeLlm 每 100ms 发一个 Token
+- [x] `curl -N` 逐条看到 `data:`（实测间隔 ~100ms，`Transfer-Encoding: chunked`）
 - [ ] 浏览器 Network 面板可见 event stream
 - 观测：route lambda 与 SSE 写入处断点，看挂起函数让出线程
+- 实现备注：
+  - `sse(path)` 只注册 GET；POST 要写成 `route(path, HttpMethod.Post) { sse { ... } }`
+  - `data:` 是 `AgentEventCodec` 的 JSON，`event:` 必须与 JSON 里的 `type` 一致
+  - 服务端端口可用 `RELAY_PORT` 覆盖，默认 8080
+  - `testApplication` 里不能用 `bodyAsText()` 读 SSE（会提前返回只剩心跳），
+    要按行读 `bodyAsChannel()`
 
 ## Phase 3 · 协程与 Flow 深潜
 - 笔记：`notes/phase-3-coroutines-flow.md`
