@@ -3,5 +3,6 @@ modules:
   - app/desktopApp
   - app/iosApp
   - app/shared
+  - app/sharedJvmTest
   - core
   - server

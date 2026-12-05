@@ -34,7 +34,11 @@
   - 注：不做单体 `ChatResponse` —— 服务端是 SSE 事件流，响应形状就是 `AgentEvent` 序列
   - 注：通用 `Result` 封装暂缓，工具失败先用 `ToolResult.isError` 表达，Phase 4 再定
 - [x] 序列化 roundtrip 测试绿（jvm / android / ios 三端均跑通）
-- [ ] **练习 1**：`AgentEvent.displayLabel()` 穷尽 `when`（`app/shared/src/agent/AgentEventView.kt`）
+- [x] 新增 `app/sharedJvmTest`（`jvm/lib`）—— 纯 JVM 模块，IDE 里可直接 Debug
+  - 原因：Amper 的测试调试器要求参与测试的模块**全部只含 JVM/Android 平台**；
+    `shared` 带 iOS target，所以那边的测试配置没有 Debug 选项
+  - 三个探针测试打印 wire format、未知 type 异常、value class 运行时形态
+- [x] **练习 1**：`AgentEvent.displayLabel()` 穷尽 `when`（`app/shared/src/agent/AgentEventView.kt`）
   - 测试 `display label covers all five events` 目前红，实现后转绿
   - 顺带验证：删掉 `else` 看编译器报 "must be exhaustive"
 - 观测：断点在 `when` 分支与 `data class copy`
