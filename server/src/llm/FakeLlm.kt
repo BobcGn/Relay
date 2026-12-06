@@ -3,6 +3,7 @@ package org.example.relay.server.llm
 import kotlinx.coroutines.delay
 import org.example.relay.agent.AgentEvent
 import org.example.relay.agent.ToolCallId
+import org.example.relay.server.debug.DebugTrace
 
 /**
  * The seam between the agent loop and a model provider.
@@ -28,12 +29,19 @@ class FakeLlm(
 ) : LlmClient {
 
     override suspend fun stream(history: List<String>, onEvent: suspend (AgentEvent) -> Unit) {
+        DebugTrace.trace("L1 stream enter", "history=$history")
         REPLY.split(' ').forEachIndexed { index, word ->
             val text = if (index == 0) word else " $word"
+            DebugTrace.trace("L2 before emit", "index=$index text=\"$text\"")
             onEvent(AgentEvent.Token(text))
+            DebugTrace.trace("L3 after emit", "index=$index")
+
+            DebugTrace.trace("L4 before delay", "index=$index sleeping=${chunkDelayMillis}ms")
             delay(chunkDelayMillis)
+            DebugTrace.trace("L5 after delay", "index=$index")
 
             if (toolCallAfterWords != null && index == toolCallAfterWords - 1) {
+                DebugTrace.trace("L6 tool call branch", "index=$index")
                 onEvent(
                     AgentEvent.ToolCall(
                         id = ToolCallId("fake-call-1"),
@@ -44,6 +52,7 @@ class FakeLlm(
                 delay(chunkDelayMillis)
             }
         }
+        DebugTrace.trace("L7 stream done")
         onEvent(AgentEvent.Done(finishReason = "stop"))
     }
 
