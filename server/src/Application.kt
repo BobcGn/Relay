@@ -18,7 +18,7 @@ import org.example.relay.server.llm.LlmClient
 
 fun main() {
     val port = System.getenv("RELAY_PORT")?.toIntOrNull() ?: 8080
-    embeddedServer(Netty, port = port, host = "0.0.0.0", module = Application::module)
+    embeddedServer(Netty, port = port, host = "localhost", module = Application::module)
         .start(wait = true)
 }
 

@@ -7,9 +7,12 @@
 ## 环境事实
 
 - 构建：`./kotlin build | test | run -m <module>`（Kotlin Toolchain / Amper 0.14.1，无 gradlew）
-- 现有模块：`app/androidApp`、`app/iosApp`、`app/shared`（UI 已在 commonMain）、`core`、`server`
-- 缺：`app/desktopApp`、`shared` 的 `jvm` target
+- 现有模块：`app/androidApp`、`app/desktopApp`、`app/iosApp`、`app/shared`（UI 已在 commonMain）、`core`、`server`
 - 本机：Xcode 27.2 + iOS 27 模拟器、Pixel_9_Pro AVD、arm64
+- 服务端默认绑定 `localhost`（127.0.0.1），端口可用 `RELAY_PORT` 覆盖
+  - 局域网其它设备无法直连（实测 LAN IP 返回 000）
+  - Android 模拟器里的 `localhost` 指**模拟器自己**，不是宿主机；必须 `adb reverse tcp:8080 tcp:8080`
+  - iOS 模拟器与宿主机共享网络栈，`localhost` 直接可用
 
 ---
 
