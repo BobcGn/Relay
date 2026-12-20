@@ -13,6 +13,7 @@ import io.ktor.server.routing.routing
 import io.ktor.server.sse.SSE
 import io.ktor.serialization.kotlinx.json.json
 import org.example.relay.agent.AgentEventCodec
+import org.example.relay.server.agent.ChatService
 import org.example.relay.server.llm.FakeLlm
 import org.example.relay.server.llm.LlmClient
 
@@ -33,6 +34,6 @@ fun Application.module(llm: LlmClient = FakeLlm()) {
         get("/") {
             call.respondText(sayHello("Ktor"))
         }
-        chatRoutes(llm)
+        chatRoutes(ChatService(llm))
     }
 }

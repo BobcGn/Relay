@@ -11,9 +11,9 @@ import kotlin.time.Duration.Companion.seconds
 import org.example.relay.agent.AgentEvent
 import org.example.relay.agent.AgentEventCodec
 import org.example.relay.agent.ChatRequest
+import org.example.relay.server.agent.ChatService
 import org.example.relay.server.debug.DebugTrace
 import org.example.relay.server.llm.FakeLlm
-import org.example.relay.server.llm.LlmClient
 
 /**
  * `POST /chat` → text/event-stream.
@@ -21,7 +21,7 @@ import org.example.relay.server.llm.LlmClient
  * Ktor's `sse(path) { }` helper only registers GET, so the POST variant is
  * spelled out: put the session handler on a POST route directly.
  */
-fun Route.chatRoutes(llm: LlmClient = FakeLlm()) {
+fun Route.chatRoutes(service: ChatService = ChatService(FakeLlm())) {
     route("/chat", HttpMethod.Post) {
         sse {
             DebugTrace.trace("R1 enter sse block")
@@ -40,10 +40,7 @@ fun Route.chatRoutes(llm: LlmClient = FakeLlm()) {
             }
             DebugTrace.trace("R3 after heartbeat install")
 
-            val history = request.messages.map { "${it.role}: ${it.content}" }
-            DebugTrace.trace("R4 history built", "history=$history")
-
-            llm.stream(history) { event ->
+            service.chat(request).collect { event ->
                 DebugTrace.trace("R5 callback enter", "event=$event")
                 send(
                     ServerSentEvent(

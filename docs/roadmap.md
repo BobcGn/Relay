@@ -66,14 +66,19 @@
 
 ## Phase 3 · 协程与 Flow 深潜
 - 笔记：`notes/phase-3-coroutines-flow.md`
-- [ ] FakeLlm 用 `flow {}` 产出增量文本
-- [ ] Agent 主循环骨架
-- [ ] `ChatService` 暴露 `Flow<AgentEvent>`
-- [ ] `runTest`：正常流
-- [ ] `runTest`：`catch` 收尾
-- [ ] `runTest`：`cancel()` 后 `finally` 必执行
-- [ ] `runTest`：`withTimeout` 生效
+- [x] FakeLlm 用 `flow {}` 产出增量文本
+- [x] Agent 主循环骨架（`ChatService`，`maxSteps` 步数上限）
+- [x] `ChatService` 暴露 `Flow<AgentEvent>`
+- [x] `runTest`：正常流
+- [x] `runTest`：`catch` 收尾（模型抛异常 → 终止 `AgentEvent.Error`）
+- [x] `runTest`：`cancel()` 后 `finally` 必执行
+- [x] `runTest`：`withTimeout` 生效
+- [x] `runTest`：冷流 —— 同一 Flow 收集两次，生产者执行两次
 - 观测：协程调试器 Job 树；`flow {}` 与 `collect` 双断点验证冷流每次收集一次执行
+- 实现备注：
+  - `LlmClient.stream(history): Flow<AgentEvent>`（回调式 → Flow 式）
+  - `runTest` 用虚拟时间，`delay(10_000)` 不会真的等 10 秒
+  - `TimeoutCancellationException` 是 `CancellationException`，`catch (e: CancellationException) { throw e }` 必须放行
 
 ## Phase 4 · Tool 系统 + 多步 Agent Loop
 - 笔记：`notes/phase-4-tools-agent-loop.md`
